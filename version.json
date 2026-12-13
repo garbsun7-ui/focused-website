@@ -2,6 +2,7 @@
   "minSupportedVersionCode": 8,
   "latestVersionCode": 8,
   "requirePlayStore": false,
-  "websiteUrl": "PLACEHOLDER_MY_GITHUB_PAGES_URL",
+  "websiteUrl": "https://garbsun7-ui.github.io/focused-website/"
+,
   "updateMessage": "A new version of Focused is available! Download the latest update from our official website to continue."
 }
