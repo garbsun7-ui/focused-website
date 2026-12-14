@@ -1,8 +1,9 @@
 {
   "minSupportedVersionCode": 8,
   "latestVersionCode": 8,
+  "latestVersionName": "3.0.0",
   "requirePlayStore": false,
-  "websiteUrl": "https://garbsun7-ui.github.io/focused-website/"
-,
-  "updateMessage": "A new version of Focused is available! Download the latest update from our official website to continue."
+  "websiteUrl": "https://garbsun7-ui.github.io/focused-website/",
+  "apkUrl": "https://github.com/garbsun7-ui/focused-website/releases/latest/download/focused-v3.0.0.apk",
+  "updateMessage": "Focused v3.0.0 is available! Download the latest official APK from our website to continue."
 }

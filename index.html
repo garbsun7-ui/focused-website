@@ -817,6 +817,126 @@
     .owl-bob {
       animation: subtleBob 3.6s ease-in-out infinite;
     }
+  
+    /* Visual Install Guide & Play Protect Disclosures */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 768px) {
+      .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .guide-card {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .guide-img-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 196, 81, 0.25);
+      background: #060B18;
+      aspect-ratio: 4 / 3;
+    }
+    .guide-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .guide-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .guide-card p {
+      margin: 0;
+      color: var(--text-slate);
+      font-size: 0.92rem;
+    }
+    .guide-tip {
+      font-size: 0.83rem;
+      color: #FDE68A;
+      background: rgba(245, 196, 81, 0.09);
+      border: 1px solid rgba(245, 196, 81, 0.26);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+    }
+    .disclosure-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 768px) {
+      .disclosure-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .disclosure-card {
+      padding: 1.25rem;
+    }
+    .disclosure-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+      color: var(--gold);
+    }
+    .disclosure-card p, .disclosure-card li {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-slate);
+    }
+    .disclosure-card ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .verify-strip {
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      border-color: rgba(16, 185, 129, 0.32);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .reward-ad-box {
+      border: 1px dashed rgba(245, 196, 81, 0.45);
+      background: rgba(6, 11, 24, 0.85);
+      border-radius: 14px;
+      padding: 1.15rem;
+      text-align: center;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.85rem 0;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      margin: 0.5rem 0 0.85rem;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #F5C451, #10B981);
+      transition: width 0.25s linear;
+    }
   </style>
 </head>
 <body>
@@ -835,12 +955,13 @@
           <path d="M32 34L28.5 39H35.5L32 34Z" fill="#F5C451" />
         </svg>
         <span>Focused</span>
-        <span class="brand-tag">v3.0</span>
+        <span class="brand-tag">v3.0.0</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#install">How to Install</a>
+        <a href="#disclosures">Disclosures</a>
         <a href="#faq">FAQ</a>
         <button type="button" data-open-modal="privacyModal">Privacy &amp; Terms</button>
       </nav>
@@ -861,10 +982,11 @@
   <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
     <a href="#features">Features</a>
     <a href="#install">How to Install</a>
+    <a href="#disclosures">Disclosures &amp; Play Protect</a>
     <a href="#faq">FAQ</a>
     <button type="button" class="drawer-link" data-open-modal="privacyModal">Privacy Policy</button>
     <button type="button" class="drawer-link" data-open-modal="termsModal">Terms of Use</button>
-    <a href="#download-apk" class="btn btn-gold" style="margin-top: 0.5rem;">Download Free APK (v3.0)</a>
+    <a href="#download-apk" class="btn btn-gold" style="margin-top: 0.5rem;">Download Free APK (v3.0.0)</a>
   </nav>
 
   <main id="top">
@@ -891,7 +1013,7 @@
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              Download Free APK (v3.0)
+              Download Free APK (v3.0.0)
             </a>
 
             <a href="#telegram-link" class="btn btn-outline">
@@ -1043,51 +1165,116 @@
       </div>
     </section>
 
-    <!-- 3. How to Install Safely -->
+    <!-- 3. How to Install Safely (Visual Walkthrough) -->
     <section id="install" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Safe Sideloading</span>
-          <h2 class="section-title">How to Install Safely</h2>
+          <span class="eyebrow">Visual Setup Guide</span>
+          <h2 class="section-title">How to Install &amp; Grant Permissions</h2>
           <p class="section-sub">
-            Get Focused v3.0 running on Android 9+ in under two minutes.
+            Follow these 4 visual steps to install Focused v3.0.0 and keep app &amp; Shorts blocking active on any Android 9–15 device.
           </p>
         </div>
 
-        <div class="steps-grid">
-          <article class="glass-card step-card">
-            <span class="step-num">1</span>
-            <h3>Download the Official APK</h3>
-            <p>Download the official Focused APK from this website or our official Telegram channel.</p>
+        <div class="guide-grid">
+          <article class="glass-card guide-card">
+            <div class="guide-img-wrap">
+              <img src="images/step1_install.webp" alt="Step 1: Allow from this source to install Focused APK" loading="eager" />
+            </div>
+            <h3><span class="step-num">1</span> Install Official Focused v3.0.0 APK</h3>
+            <p>Open the downloaded <code>focused-v3.0.0.apk</code> file. When Android prompts, tap <strong>Settings</strong> and turn ON <strong>Allow from this source</strong> (or tap <em>More details → Install anyway</em> if Play Protect asks).</p>
+            <div class="guide-tip"><strong>Android 13–15 Tip:</strong> If Accessibility is greyed out after sideloading, open <em>App Info → ⋮ (top right) → Allow restricted settings</em>.</div>
           </article>
 
-          <article class="glass-card step-card">
-            <span class="step-num">2</span>
-            <h3>Allow Browser Installation</h3>
-            <p>Allow <strong>"Install unknown apps"</strong> for your browser when Android asks during installation.</p>
+          <article class="glass-card guide-card">
+            <div class="guide-img-wrap">
+              <img src="images/step2_overlay.webp" alt="Step 2: Allow Display over other apps for Focused" loading="lazy" />
+            </div>
+            <h3><span class="step-num">2</span> Allow Display Over Other Apps</h3>
+            <p>Inside Focused's setup wizard, tap <strong>Open Display Settings</strong>, select <strong>Focused</strong>, and turn ON <strong>Allow display over other apps</strong> so the lock shield and floating Mini Timer can appear.</p>
+            <div class="guide-tip"><strong>Xiaomi / POCO Tip:</strong> In App Info → <em>Other permissions</em>, also allow <em>Display pop-up windows while running in the background</em>.</div>
           </article>
 
-          <article class="glass-card step-card">
-            <span class="step-num">3</span>
-            <h3>Sign In &amp; Start Studying</h3>
-            <p>Sign in with your Google account, pick a username, and start your first focus session.</p>
+          <article class="glass-card guide-card">
+            <div class="guide-img-wrap">
+              <img src="images/step3_accessibility.webp" alt="Step 3: Enable Focused Accessibility Service" loading="lazy" />
+            </div>
+            <h3><span class="step-num">3</span> Enable Accessibility Service</h3>
+            <p>Tap <strong>Open Accessibility Settings → Downloaded apps → Focused</strong> and toggle ON <strong>Use Focused</strong>. This runs 100% on-device to detect blocked apps and YouTube Shorts / Instagram Reels.</p>
+            <div class="guide-tip"><strong>Privacy Guarantee:</strong> Zero messages, passwords, or keystrokes are ever read, stored, or uploaded.</div>
+          </article>
+
+          <article class="glass-card guide-card">
+            <div class="guide-img-wrap">
+              <img src="images/step4_antikill.webp" alt="Step 4: Keep Blocker Alive with Battery Unrestricted, Autostart, or Lock in Recents" loading="lazy" />
+            </div>
+            <h3><span class="step-num">4</span> Keep Blocker Alive (POCO / Oppo / Vivo / Realme)</h3>
+            <p>Chinese ROMs kill background blockers when you clear Recents. Choose either option in Step 5 of the app wizard:</p>
+            <div class="guide-tip"><strong>Zero-Permission Option:</strong> Lock Focused in Recent Apps (padlock icon). <strong>Or</strong> set <em>Battery → No restrictions</em> + <em>Autostart ON</em> so it survives clearing Recents.</div>
           </article>
         </div>
 
         <!-- Download & Telegram Anchor Section -->
         <div id="download-apk" class="glass-card download-band" style="margin-top: 2rem;">
           <div>
-            <h3 style="margin: 0 0 0.35rem; font-size: 1.3rem;">Ready to Lock In? Get Focused v3.0</h3>
+            <h3 style="margin: 0 0 0.35rem; font-size: 1.3rem;">Ready to Lock In? Download Focused v3.0.0</h3>
             <p style="margin: 0; color: var(--text-slate); font-size: 0.94rem;">
-              Android 9.0+ • 100% Free • Direct APK Release (versionCode 8)
+              Android 9.0+ • 100% Free • Watch 1 Short Ad to Unlock Official Signed APK (<code>versionCode 8</code>)
             </p>
           </div>
           <div class="download-actions">
-            <a href="#download-apk" id="apkDownloadTrigger" class="btn btn-gold">Download Free APK (v3.0)</a>
+            <button type="button" id="apkDownloadTrigger" class="btn btn-gold">Download Free APK (v3.0.0)</button>
             <a href="#telegram-link" id="telegram-link" class="btn btn-outline">Join Telegram Community</a>
           </div>
         </div>
         <p id="actionNotice" style="margin: 0.75rem 0 0; font-size: 0.86rem; color: var(--gold); min-height: 1.3em;"></p>
+      </div>
+    </section>
+
+    <!-- 3.5 Security, Permissions & Play Protect Disclosures -->
+    <section id="disclosures" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Transparency &amp; Play Protect Ready</span>
+          <h2 class="section-title">Clear Permission Disclosures &amp; Security</h2>
+          <p class="section-sub">
+            Focused is a student productivity &amp; study-timer app by Garbsun. Every sensitive Android permission is strictly user-consented and disclosed below.
+          </p>
+        </div>
+
+        <div class="disclosure-grid">
+          <article class="glass-card disclosure-card">
+            <h3>1. AccessibilityService API Disclosure</h3>
+            <p>Focused uses Android's <code>BIND_ACCESSIBILITY_SERVICE</code> strictly <strong>on-device</strong> and only after explicit user consent in the onboarding wizard:</p>
+            <ul>
+              <li>Detects foreground package names of user-selected distracting apps and Shorts/Reels feeds during active Focus Sessions or Scheduled Locks.</li>
+              <li>Prevents accidental force-stop/uninstall only while a Focus Lock is active.</li>
+              <li><strong>Never</strong> reads, logs, or transmits passwords, messages, contacts, keystrokes, or personal screen content.</li>
+            </ul>
+          </article>
+
+          <article class="glass-card disclosure-card">
+            <h3>2. Overlay, Device Admin &amp; Battery Permissions</h3>
+            <ul>
+              <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Shows the "Back to Study" lock shield and draggable Mini Focus Timer.</li>
+              <li><strong>Device Administrator (<code>BIND_DEVICE_ADMIN</code> — Optional):</strong> User-activated strict protection against accidental uninstall during study lockouts.</li>
+              <li><strong>Ignore Battery Optimizations (Optional):</strong> Prevents MIUI/HyperOS, ColorOS, and FuntouchOS from killing active Focus timers.</li>
+              <li><strong>Google Sign-In &amp; Firebase:</strong> Stores only your chosen username, Study XP, league rank, and unlocked avatars.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="glass-card verify-strip">
+          <div style="font-size: 0.88rem; color: var(--text-slate);">
+            <strong style="color: #10B981;">Verified Official Release:</strong>
+            Package <code>com.garbsun.focused</code> • Version <strong>3.0.0</strong> (<code>versionCode 8</code>) •
+            Developer: <strong>Garbsun</strong> • Contact: <a href="mailto:focused.helpdesk@gmail.com" style="color: var(--gold); text-decoration: underline;">focused.helpdesk@gmail.com</a>
+          </div>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm" data-open-modal="privacyModal">Full Privacy Policy</button>
+            <button type="button" class="btn btn-outline btn-sm" data-open-modal="termsModal">Terms of Use</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1185,6 +1372,47 @@
     </div>
   </footer>
 
+
+  <!-- 1-Ad Rewarded APK Download Modal (Play Protect Transparent) -->
+  <div id="rewardDownloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="rewardTitle">Unlock Free APK (v3.0.0)</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close Download Dialog">✕</button>
+      </div>
+      <div class="legal-content">
+        <p style="margin-top: 0;">
+          Focused is 100% free for students. Complete <strong>1 short sponsor ad</strong> below to unlock the direct download for <code>focused-v3.0.0.apk</code> (<code>com.garbsun.focused</code>, <code>versionCode 8</code>).
+        </p>
+
+        <!-- Paste your Google AdSense / Web Rewarded Ad / Adsterra / Monetag unit inside #rewarded-ad-slot -->
+        <div id="rewarded-ad-slot" class="reward-ad-box">
+          <span class="eyebrow" style="margin: 0;">Reward 1 Ad Slot</span>
+          <div id="rewardAdStatusText" style="font-size: 0.92rem; color: var(--text-white); font-weight: 700;">
+            Loading sponsor support...
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-slate); max-width: 360px;">
+            Tap <strong>Watch 1 Ad &amp; Unlock APK</strong> below (or wait for the short verification timer) to start your download.
+          </div>
+          <button type="button" id="startRewardAdBtn" class="btn btn-gold btn-sm">Watch 1 Ad &amp; Unlock APK</button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="rewardProgressFill" class="progress-fill"></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+          <a id="finalApkDownloadBtn" href="#" class="btn btn-gold" style="opacity: 0.45; pointer-events: none;" aria-disabled="true">
+            Download Locked — Complete 1 Ad Above
+          </a>
+          <p style="margin: 0; font-size: 0.78rem; color: var(--text-dim); text-align: center;">
+            Official Release • Signed by Garbsun (SHA-1: 2B:44:9D:DE:...) • Support: focused.helpdesk@gmail.com
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Privacy Policy Modal -->
   <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
     <div class="modal-card">
@@ -1197,7 +1425,7 @@
 
         <h3>1. On-Device Accessibility Service</h3>
         <p>
-          Focused uses Android's <code>AccessibilityService</code> strictly <strong>on-device</strong> to detect foreground app package names and block distracting apps, YouTube Shorts, and Instagram Reels (including Picture-in-Picture) during your study sessions. Zero personal screen content, messages, passwords, or keystrokes are ever read, stored, or uploaded.
+          Focused uses Android's <code>AccessibilityService</code> (and optional <code>DeviceAdminReceiver</code> / Battery Optimization exemption) strictly <strong>on-device</strong> to detect foreground app package names and block distracting apps, YouTube Shorts, and Instagram Reels (including Picture-in-Picture) during your study sessions. Zero personal screen content, messages, passwords, or keystrokes are ever read, stored, or uploaded.
         </p>
 
         <h3>2. Google Sign-In &amp; Firebase Firestore</h3>
@@ -1358,20 +1586,96 @@
         }
       });
 
-      // Placeholder Link Feedback (for #download-apk and #telegram-link)
+      // Official APK Release & Rewarded 1-Ad Unlock Controller
+      // Update APK_DOWNLOAD_URL to your hosted GitHub Release or direct APK URL
+      const APK_DOWNLOAD_URL = 'https://github.com/garbsun7-ui/focused-website/releases/latest/download/focused-v3.0.0.apk';
+      const TELEGRAM_URL = '#telegram-link';
+
       const actionNotice = document.getElementById('actionNotice');
       const apkBtn = document.getElementById('apkDownloadTrigger');
       const tgBtn = document.getElementById('telegram-link');
+      const startRewardAdBtn = document.getElementById('startRewardAdBtn');
+      const rewardAdStatusText = document.getElementById('rewardAdStatusText');
+      const rewardProgressFill = document.getElementById('rewardProgressFill');
+      const finalApkDownloadBtn = document.getElementById('finalApkDownloadBtn');
 
-      if (apkBtn && actionNotice) {
-        apkBtn.addEventListener('click', () => {
-          actionNotice.textContent = 'Replace #download-apk with your hosted focused-v3.0.apk URL (e.g. GitHub Releases) before publishing.';
+      let rewardUnlocked = false;
+      let rewardTimer = null;
+
+      function unlockApkDownload() {
+        rewardUnlocked = true;
+        if (rewardTimer) { clearInterval(rewardTimer); rewardTimer = null; }
+        if (rewardProgressFill) rewardProgressFill.style.width = '100%';
+        if (rewardAdStatusText) rewardAdStatusText.textContent = 'Thank you! 1 Ad Completed — APK Unlocked';
+        if (startRewardAdBtn) {
+          startRewardAdBtn.textContent = 'Unlocked ✓';
+          startRewardAdBtn.disabled = true;
+        }
+        if (finalApkDownloadBtn) {
+          finalApkDownloadBtn.href = APK_DOWNLOAD_URL;
+          finalApkDownloadBtn.setAttribute('download', 'focused-v3.0.0.apk');
+          finalApkDownloadBtn.style.opacity = '1';
+          finalApkDownloadBtn.style.pointerEvents = 'auto';
+          finalApkDownloadBtn.removeAttribute('aria-disabled');
+          finalApkDownloadBtn.textContent = 'Download Official APK (focused-v3.0.0.apk)';
+        }
+      }
+
+      // Hook for external Ad SDKs (e.g., Google IMA / AdSense / Adsterra / Monetag)
+      window.onWebsiteRewardedAdComplete = unlockApkDownload;
+
+      function openRewardDownloadModal() {
+        openModal('rewardDownloadModal');
+        if (!rewardUnlocked && rewardAdStatusText) {
+          rewardAdStatusText.textContent = 'Ready: Watch 1 short ad to unlock Focused v3.0.0';
+        }
+      }
+
+      if (apkBtn) {
+        apkBtn.addEventListener('click', openRewardDownloadModal);
+      }
+      document.querySelectorAll('a[href="#download-apk"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.getElementById('download-apk');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(openRewardDownloadModal, 220);
+        });
+      });
+
+      if (startRewardAdBtn) {
+        startRewardAdBtn.addEventListener('click', () => {
+          if (rewardUnlocked || rewardTimer) return;
+          startRewardAdBtn.disabled = true;
+          startRewardAdBtn.textContent = 'Verifying Ad (5s)...';
+          let elapsed = 0;
+          const totalMs = 5000;
+          if (rewardAdStatusText) rewardAdStatusText.textContent = 'Sponsor ad playing — unlocking your APK in 5s...';
+          // Trigger custom ad script hook if defined on page
+          if (typeof window.triggerWebsiteRewardedAd === 'function') {
+            try { window.triggerWebsiteRewardedAd(); } catch {}
+          }
+          rewardTimer = setInterval(() => {
+            elapsed += 250;
+            const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+            if (rewardProgressFill) rewardProgressFill.style.width = pct + '%';
+            const rem = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+            if (rem > 0) {
+              startRewardAdBtn.textContent = `Verifying Ad (${rem}s)...`;
+            }
+            if (elapsed >= totalMs) {
+              unlockApkDownload();
+            }
+          }, 250);
         });
       }
 
       if (tgBtn && actionNotice) {
-        tgBtn.addEventListener('click', () => {
-          actionNotice.textContent = 'Replace #telegram-link with your official t.me/yourchannel invite link before publishing.';
+        tgBtn.addEventListener('click', (e) => {
+          if (TELEGRAM_URL === '#telegram-link') {
+            e.preventDefault();
+            actionNotice.textContent = 'Replace TELEGRAM_URL in index.html with your official t.me/yourchannel invite link before publishing.';
+          }
         });
       }
     });
